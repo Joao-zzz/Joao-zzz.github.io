@@ -1378,3 +1378,38 @@ footer {
         -webkit-text-stroke-width: 1.25px;
     }
 }
+
+/* TÍTULO DA CAPA UNIFORME — MESMA LETRA E TEXTURA */
+
+.greeting,
+.hero h1,
+.hero h1 span {
+    font-family: 'Audiowide', 'Orbitron', sans-serif;
+    font-style: normal;
+    letter-spacing: 0.018em;
+}
+
+.hero h1 {
+    background: linear-gradient(180deg, #ffffff 0%, #dfe9df 24%, #7d9b84 43%, #fff1f2 52%, #ff6b6b 68%, #8f1018 100%);
+    background-size: 100% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.7px rgba(255, 255, 255, 0.38);
+    text-shadow: none;
+    filter:
+        drop-shadow(4px 4px 0 rgba(102, 7, 8, 0.94))
+        drop-shadow(-2px 0 0 rgba(96, 153, 112, 0.58))
+        drop-shadow(0 0 28px rgba(229, 56, 59, 0.36))
+        drop-shadow(0 12px 42px rgba(0, 0, 0, 0.92));
+    animation: ember-flow 9s ease-in-out infinite;
+}
+
+.hero h1 span {
+    background: inherit;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1em;
+    filter: none;
+}
