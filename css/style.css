@@ -4,13 +4,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --background: #080b14;
-    --surface: #101626;
-    --primary: #8b5cf6;
-    --secondary: #38bdf8;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --border: rgba(255,255,255,0.09);
+    --background: #030605;
+    --surface: #0b120e;
+    --surface-soft: #101a14;
+    --forest: #163024;
+    --primary: #c1121f;
+    --primary-dark: #7f1d1d;
+    --secondary: #7d9b84;
+    --text: #f2f5f1;
+    --muted: #a7b3aa;
+    --border: rgba(125,155,132,0.18);
+    --border-red: rgba(220,38,38,0.34);
 }
 
 * {
@@ -22,9 +26,24 @@
 
 body {
     font-family: 'Inter', sans-serif;
-    background: var(--background);
+    background:
+        radial-gradient(circle at 88% 0%, rgba(185,28,46,0.2), transparent 34rem),
+        radial-gradient(circle at 8% 18%, rgba(22,48,36,0.55), transparent 36rem),
+        linear-gradient(180deg, #050807 0%, var(--background) 46%, #070405 100%);
+    background-attachment: fixed;
     color: var(--text);
     line-height: 1.7;
+}
+
+::selection {
+    background: var(--primary-dark);
+    color: #ffffff;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 4px;
 }
 
 a {
@@ -48,7 +67,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(8,11,20,0.9);
+    background: rgba(3,6,5,0.88);
     backdrop-filter: blur(15px);
     border-bottom: 1px solid var(--border);
 }
@@ -110,10 +129,10 @@ header {
     align-items: center;
     gap: 9px;
     padding: 8px 14px;
-    background: rgba(139,92,246,0.12);
-    border: 1px solid rgba(139,92,246,0.3);
+    background: rgba(127,29,29,0.18);
+    border: 1px solid var(--border-red);
     border-radius: 30px;
-    color: #c4b5fd;
+    color: #f0c9cd;
     font-size: 12px;
     margin-bottom: 25px;
 }
@@ -122,7 +141,8 @@ header {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #22c55e;
+    background: #7fb069;
+    box-shadow: 0 0 12px rgba(127,176,105,0.65);
 }
 
 .greeting {
@@ -138,7 +158,7 @@ header {
 
 .hero h1 span,
 .section h2 span {
-    background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+    background: linear-gradient(90deg, #d8e2dc 0%, #7d9b84 38%, #dc2626 78%, #991b1b 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -168,12 +188,13 @@ header {
 }
 
 .btn-primary {
-    background: var(--primary);
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    box-shadow: 0 12px 32px rgba(127,29,29,0.34);
     color: white;
 }
 
 .btn-primary:hover {
-    background: #7c3aed;
+    background: linear-gradient(135deg, #991b1b, #dc2626);
     transform: translateY(-3px);
 }
 
@@ -182,8 +203,9 @@ header {
 }
 
 .btn-outline:hover {
-    border-color: var(--primary);
-    color: #c4b5fd;
+    background: rgba(127,29,29,0.14);
+    border-color: var(--border-red);
+    color: #fecdd3;
 }
 
 .social-links {
@@ -198,6 +220,11 @@ header {
     display: flex;
     align-items: center;
     gap: 7px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #f87171;
 }
 
 /* CARTÃO DE CÓDIGO */
@@ -210,11 +237,11 @@ header {
 .code-card {
     width: 100%;
     max-width: 400px;
-    background: var(--surface);
+    background: linear-gradient(145deg, rgba(16,26,20,0.97), rgba(10,5,7,0.97));
     border: 1px solid var(--border);
     border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 20px 80px rgba(139,92,246,0.12);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.52), 0 0 55px rgba(127,29,29,0.14);
     transform: rotate(2deg);
 }
 
@@ -231,15 +258,15 @@ header {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #f87171;
+    background: #b91c2e;
 }
 
 .code-header span:nth-child(2) {
-    background: #fbbf24;
+    background: #b45309;
 }
 
 .code-header span:nth-child(3) {
-    background: #4ade80;
+    background: #4d7c5f;
 }
 
 .code-header p {
@@ -258,9 +285,9 @@ header {
 
 .indent { padding-left: 20px; }
 .indent2 { padding-left: 40px; }
-.purple { color: #c084fc; }
-.green { color: #86efac; }
-.orange { color: #fdba74; }
+.purple { color: #f87171; }
+.green { color: #9db8a4; }
+.orange { color: #e7b98a; }
 
 /* SEÇÕES */
 
@@ -270,7 +297,7 @@ header {
 }
 
 .section-tag {
-    color: var(--secondary);
+    color: #e05252;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -296,14 +323,15 @@ header {
 
 .skill-card {
     padding: 28px 18px;
-    background: var(--surface);
+    background: linear-gradient(160deg, rgba(16,26,20,0.92), rgba(8,10,9,0.95));
     border: 1px solid var(--border);
     border-radius: 12px;
     transition: 0.3s;
 }
 
 .skill-card:hover {
-    border-color: var(--primary);
+    border-color: rgba(220,38,38,0.55);
+    box-shadow: 0 18px 42px rgba(0,0,0,0.34), 0 0 28px rgba(127,29,29,0.13);
     transform: translateY(-5px);
 }
 
@@ -330,7 +358,7 @@ header {
 }
 
 .project-card {
-    background: var(--surface);
+    background: linear-gradient(160deg, rgba(16,26,20,0.92), rgba(8,10,9,0.95));
     border: 1px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
@@ -339,7 +367,8 @@ header {
 
 .project-card:hover {
     transform: translateY(-5px);
-    border-color: var(--primary);
+    border-color: rgba(220,38,38,0.55);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.38), 0 0 32px rgba(127,29,29,0.14);
 }
 
 .project-icon {
@@ -355,11 +384,11 @@ header {
 }
 
 .weather {
-    background: linear-gradient(135deg, #075985, #312e81);
+    background: linear-gradient(135deg, #123524 0%, #07110c 58%, #2a070d 100%);
 }
 
 .gamer {
-    background: linear-gradient(135deg, #581c87, #111827);
+    background: linear-gradient(135deg, #3b0a12 0%, #12060a 55%, #050807 100%);
 }
 
 .project-info {
@@ -367,7 +396,7 @@ header {
 }
 
 .project-info > span {
-    color: var(--secondary);
+    color: #e05252;
     font-size: 11px;
     letter-spacing: 2px;
 }
@@ -391,9 +420,9 @@ header {
 
 .project-tags span,
 .interests span {
-    background: rgba(139,92,246,0.12);
-    border: 1px solid rgba(139,92,246,0.2);
-    color: #c4b5fd;
+    background: rgba(127,29,29,0.16);
+    border: 1px solid rgba(220,38,38,0.24);
+    color: #e8c7ca;
     border-radius: 5px;
     padding: 6px 10px;
     font-size: 12px;
@@ -403,9 +432,14 @@ header {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: var(--secondary);
+    color: #f87171;
     font-size: 14px;
     font-weight: 600;
+    transition: 0.3s;
+}
+
+.project-info a:hover {
+    color: #fecdd3;
 }
 
 /* INTERESSES */
